@@ -1,0 +1,25 @@
+
+      The Queen Creek station has been offline due to power problems.
+      We installed some new equipment but it has also malfunctioned.
+      Data lost :
+          Sept 6 to Sept Sept 17
+          Sept 22 to present
+      This station has had numerous power problems.
+      We have replaced all of the equipment
+      (battery, power system, datalogger, sensors, etc.)
+      but problems continue to plague this station.
+      We are beginning to suspect that the site is being subjected
+      to some sort of electrical interference or ground charge.
+      We will try to get the station back online by Oct 8.
+      Sorry for the inconvenience. 
+
+
+    Occasionally, the midnight phone call to the station does not
+    fully connect. In most cases, the next midnight call to the station 
+    will retrieve all of the data.
+
+    If the 'Most Recent' data is not available today, the data will
+    probably be available tomorrow or as soon as possible.
+
+
+

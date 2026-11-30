@@ -1,0 +1,18 @@
+                           Maricopa : 2008
+---------------------------------------------------------------------------
+
+        This file will be used to record dates of maintenance 
+        done on the station.  Other notable events such as
+        missing data will also be documented here. 
+
+
+There was a battery power failure at this station on Wednesday April 16, 2008 .
+All hourly data from 1:00am to 4:00pm was lost.
+We have attempted to estimate the daily data
+(maximums, minimums, totals, averages, etc.)
+based on data from April 15, April 17 and from nearby stations.
+These daily values are our best-guess; use the data with discretion.
+
+
+
+

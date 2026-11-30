@@ -1,0 +1,20 @@
+
+                   Phoenix Encanto : 2009
+---------------------------------------------------------------------------
+
+        This file will be used to record dates of maintenance 
+        done on the station.  Other notable events such as
+        missing data will also be documented here. 
+
+
+The center mast on this station fell over sometime before 1:00 am on Sunday October 4, 2009.
+We did not get the station repaired until late on Monday evening October 5, 2009.
+All wind speeds, wind directions, and solar values were incorrect for both days.
+In an effort to calculate reasonable ETo values, we replaced all Wind and Solar values
+with data from Phoenix Greenway station. The wind speeds from that site are slightly
+higher than would be expected at the Phoenix Encanto site.
+The air temperature and RH values appear acceptable; we did not alter these values
+so they remain questionable.
+ 
+
+

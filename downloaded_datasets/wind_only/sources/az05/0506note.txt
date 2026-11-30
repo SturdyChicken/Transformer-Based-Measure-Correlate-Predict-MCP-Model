@@ -1,0 +1,14 @@
+
+
+
+    This station is currently online.
+
+
+    Occasionally, the midnight phone call to the station does not
+    fully connect. In most cases, the next midnight call to the station 
+    will retrieve all of the data.
+
+    If the 'Most Recent' data is not available today, the data will
+    probably be available tomorrow or as soon as possible.
+
+
