@@ -1,0 +1,72 @@
+{
+  "V27": {
+    "variant": "V27-225 kW, 50 Hz (1994 specification)",
+    "rated_power_mw": 0.225,
+    "rotor_diameter_m": 27,
+    "cut_in_mps": 3.5,
+    "cut_out_mps": 25,
+    "source_url": "https://media.mwps.world/static/2021/12/vestas-v27-wind-turbine-general-specifications.pdf",
+    "source_location": "Printed page 6, section 2.6; item 941129, 13 Jan 1994",
+    "curve_type": "Manufacturer specification table",
+    "original_archive_speed_range_mps": [
+      3.02,
+      18.19
+    ],
+    "file": "V27_manufacturer_1.225.csv",
+    "reference_density_kg_m3": 1.225,
+    "source_pdf_sha256": "7b52c622f27fa6a51cf328d3a3002b6416f314a95e76049deb42a48aa5ea3d57",
+    "transcription": "Numerical table checked against source page image; documented constant-speed ranges represented by their endpoints, not extrapolated"
+  },
+  "V29": {
+    "variant": "V29-225 kW (1996 calculated specification)",
+    "rated_power_mw": 0.225,
+    "rotor_diameter_m": 29,
+    "cut_in_mps": 3.5,
+    "cut_out_mps": 25,
+    "source_url": "https://media.mwps.world/static/2019/01/Vestas-V29-Technical-Specifications.pdf",
+    "source_location": "Printed page 7, section 4.1, 1.225 column; item 941521.R3, 28 Nov 1996; operating table begins at 3.5 m/s",
+    "curve_type": "Manufacturer calculated table",
+    "original_archive_speed_range_mps": [
+      3.61,
+      19.92
+    ],
+    "file": "V29_manufacturer_1.225.csv",
+    "reference_density_kg_m3": 1.225,
+    "source_pdf_sha256": "c8486748b48b102b45cb768d4fe6128faf436607dbd656b4cbca764cc325be12",
+    "transcription": "Numerical table checked against source page image; documented constant-speed ranges represented by their endpoints, not extrapolated"
+  },
+  "V47": {
+    "variant": "V47-660 kW single generator (calculated)",
+    "rated_power_mw": 0.66,
+    "rotor_diameter_m": 47,
+    "cut_in_mps": 4,
+    "cut_out_mps": 25,
+    "source_url": "https://www.ledsjovind.se/ventosum/Vestas_V47.pdf",
+    "source_location": "PDF page 12 / printed page 6 of 27, section 4.1, 1.225 column; item 943111.R4, 02 May 2000",
+    "curve_type": "Manufacturer calculated table",
+    "original_archive_speed_range_mps": [
+      4.17,
+      17.91
+    ],
+    "file": "V47_manufacturer_1.225.csv",
+    "reference_density_kg_m3": 1.225,
+    "source_pdf_sha256": "0aaf05e8c558f936f671759744ca56ae6ca2f9c6e8f9186783ca18ab76f1cad1",
+    "transcription": "Numerical table checked against source page image; documented constant-speed ranges represented by their endpoints, not extrapolated"
+  },
+  "V82": {
+    "file": "VestasV82_1.65MW_82.csv",
+    "variant": "V82-1.65 MW MK II",
+    "rated_power_mw": 1.65,
+    "rotor_diameter_m": 82,
+    "cut_in_mps": 3.5,
+    "cut_out_mps": 20,
+    "reference_density_kg_m3": 1.225,
+    "source_url": "https://github.com/NatLabRockies/turbine-models/blob/e9e4ccc6a87f50c0c65d236154a2897e752c47c9/turbine_models/data/Onshore/VestasV82_1.65MW_82.csv",
+    "source_location": "Archived manufacturer calculated curve, unchanged",
+    "curve_type": "Manufacturer calculated curve via turbine archive",
+    "original_archive_speed_range_mps": [
+      3,
+      20
+    ]
+  }
+}
