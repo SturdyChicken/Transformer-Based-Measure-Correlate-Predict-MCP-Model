@@ -1,0 +1,66 @@
+[
+  {
+    "site_id": "az06",
+    "year": 2006,
+    "source": "https://azmet.arizona.edu/azmet/data/0606note.txt",
+    "text": "\n\n\n    This station is currently online.\n\n\n    Occasionally, the midnight phone call to the station does not\n    fully connect. In most cases, the next midnight call to the station \n    will retrieve all of the data.\n\n    If the 'Most Recent' data is not available today, the data will\n    probably be available tomorrow or as soon as possible.\n\n\n\n",
+    "mentions_estimates": false,
+    "mentions_change": false
+  },
+  {
+    "site_id": "az06",
+    "year": 2008,
+    "source": "https://azmet.arizona.edu/azmet/data/0608note.txt",
+    "text": "                           Maricopa : 2008\n---------------------------------------------------------------------------\n\n        This file will be used to record dates of maintenance \n        done on the station.  Other notable events such as\n        missing data will also be documented here. \n\n\nThere was a battery power failure at this station on Wednesday April 16, 2008 .\nAll hourly data from 1:00am to 4:00pm was lost.\nWe have attempted to estimate the daily data\n(maximums, minimums, totals, averages, etc.)\nbased on data from April 15, April 17 and from nearby stations.\nThese daily values are our best-guess; use the data with discretion.\n\n\n\n\n",
+    "mentions_estimates": true,
+    "mentions_change": false
+  },
+  {
+    "site_id": "az05",
+    "year": 2006,
+    "source": "https://azmet.arizona.edu/azmet/data/0506note.txt",
+    "text": "\n\n\n    This station is currently online.\n\n\n    Occasionally, the midnight phone call to the station does not\n    fully connect. In most cases, the next midnight call to the station \n    will retrieve all of the data.\n\n    If the 'Most Recent' data is not available today, the data will\n    probably be available tomorrow or as soon as possible.\n\n\n",
+    "mentions_estimates": false,
+    "mentions_change": false
+  },
+  {
+    "site_id": "az22",
+    "year": 2006,
+    "source": "https://azmet.arizona.edu/azmet/data/2206note.txt",
+    "text": "\n      The Queen Creek station has been offline due to power problems.\n      We installed some new equipment but it has also malfunctioned.\n      Data lost :\n          Sept 6 to Sept Sept 17\n          Sept 22 to present\n      This station has had numerous power problems.\n      We have replaced all of the equipment\n      (battery, power system, datalogger, sensors, etc.)\n      but problems continue to plague this station.\n      We are beginning to suspect that the site is being subjected\n      to some sort of electrical interference or ground charge.\n      We will try to get the station back online by Oct 8.\n      Sorry for the inconvenience. \n\n\n    Occasionally, the midnight phone call to the station does not\n    fully connect. In most cases, the next midnight call to the station \n    will retrieve all of the data.\n\n    If the 'Most Recent' data is not available today, the data will\n    probably be available tomorrow or as soon as possible.\n\n\n\n",
+    "mentions_estimates": false,
+    "mentions_change": true
+  },
+  {
+    "site_id": "az26",
+    "year": 2006,
+    "source": "https://azmet.arizona.edu/azmet/data/2606note.txt",
+    "text": "\n\n\n    This station is currently online.\n\n\n    Occasionally, the midnight phone call to the station does not\n    fully connect. In most cases, the next midnight call to the station \n    will retrieve all of the data.\n\n    If the 'Most Recent' data is not available today, the data will\n    probably be available tomorrow or as soon as possible.\n\n\n\n",
+    "mentions_estimates": false,
+    "mentions_change": false
+  },
+  {
+    "site_id": "az19",
+    "year": 2006,
+    "source": "https://azmet.arizona.edu/azmet/data/1906note.txt",
+    "text": "\n\n\n    This station is currently online.\n\n\n    Occasionally, the midnight phone call to the station does not\n    fully connect. In most cases, the next midnight call to the station \n    will retrieve all of the data.\n\n    If the 'Most Recent' data is not available today, the data will\n    probably be available tomorrow or as soon as possible.\n\n\n\n",
+    "mentions_estimates": false,
+    "mentions_change": false
+  },
+  {
+    "site_id": "az15",
+    "year": 2006,
+    "source": "https://azmet.arizona.edu/azmet/data/1506note.txt",
+    "text": "\n\n\n    This station is currently online.\n\n\n    Occasionally, the midnight phone call to the station does not\n    fully connect. In most cases, the next midnight call to the station \n    will retrieve all of the data.\n\n    If the 'Most Recent' data is not available today, the data will\n    probably be available tomorrow or as soon as possible.\n\n\n\n",
+    "mentions_estimates": false,
+    "mentions_change": false
+  },
+  {
+    "site_id": "az15",
+    "year": 2009,
+    "source": "https://azmet.arizona.edu/azmet/data/1509note.txt",
+    "text": "\n                   Phoenix Encanto : 2009\n---------------------------------------------------------------------------\n\n        This file will be used to record dates of maintenance \n        done on the station.  Other notable events such as\n        missing data will also be documented here. \n\n\nThe center mast on this station fell over sometime before 1:00 am on Sunday October 4, 2009.\nWe did not get the station repaired until late on Monday evening October 5, 2009.\nAll wind speeds, wind directions, and solar values were incorrect for both days.\nIn an effort to calculate reasonable ETo values, we replaced all Wind and Solar values\nwith data from Phoenix Greenway station. The wind speeds from that site are slightly\nhigher than would be expected at the Phoenix Encanto site.\nThe air temperature and RH values appear acceptable; we did not alter these values\nso they remain questionable.\n \n\n\n",
+    "mentions_estimates": false,
+    "mentions_change": true
+  }
+]

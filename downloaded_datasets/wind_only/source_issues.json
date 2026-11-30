@@ -1,0 +1,494 @@
+[
+  {
+    "site_id": "az06",
+    "year": 2005,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0605note.txt"
+  },
+  {
+    "site_id": "az06",
+    "year": 2007,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0607note.txt"
+  },
+  {
+    "site_id": "az06",
+    "year": 2009,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0609note.txt"
+  },
+  {
+    "site_id": "az06",
+    "year": 2010,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0610note.txt"
+  },
+  {
+    "site_id": "az06",
+    "year": 2011,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0611note.txt"
+  },
+  {
+    "site_id": "az06",
+    "year": 2012,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0612note.txt"
+  },
+  {
+    "site_id": "az06",
+    "year": 2013,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0613note.txt"
+  },
+  {
+    "site_id": "az06",
+    "year": 2014,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0614note.txt"
+  },
+  {
+    "site_id": "az06",
+    "year": 2015,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0615note.txt"
+  },
+  {
+    "site_id": "az06",
+    "year": 2016,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0616note.txt"
+  },
+  {
+    "site_id": "az06",
+    "year": 2017,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0617note.txt"
+  },
+  {
+    "site_id": "az06",
+    "year": 2018,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0618note.txt"
+  },
+  {
+    "site_id": "az06",
+    "year": 2019,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0619note.txt"
+  },
+  {
+    "site_id": "az05",
+    "year": 2005,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0505note.txt"
+  },
+  {
+    "site_id": "az05",
+    "year": 2007,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0507note.txt"
+  },
+  {
+    "site_id": "az05",
+    "year": 2008,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0508note.txt"
+  },
+  {
+    "site_id": "az05",
+    "year": 2009,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0509note.txt"
+  },
+  {
+    "site_id": "az05",
+    "year": 2010,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0510note.txt"
+  },
+  {
+    "site_id": "az05",
+    "year": 2011,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0511note.txt"
+  },
+  {
+    "site_id": "az05",
+    "year": 2012,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0512note.txt"
+  },
+  {
+    "site_id": "az05",
+    "year": 2013,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0513note.txt"
+  },
+  {
+    "site_id": "az05",
+    "year": 2014,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0514note.txt"
+  },
+  {
+    "site_id": "az05",
+    "year": 2015,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0515note.txt"
+  },
+  {
+    "site_id": "az05",
+    "year": 2016,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0516note.txt"
+  },
+  {
+    "site_id": "az05",
+    "year": 2017,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0517note.txt"
+  },
+  {
+    "site_id": "az05",
+    "year": 2018,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0518note.txt"
+  },
+  {
+    "site_id": "az05",
+    "year": 2019,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/0519note.txt"
+  },
+  {
+    "site_id": "az22",
+    "year": 2005,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2205note.txt"
+  },
+  {
+    "site_id": "az22",
+    "year": 2007,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2207note.txt"
+  },
+  {
+    "site_id": "az22",
+    "year": 2008,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2208note.txt"
+  },
+  {
+    "site_id": "az22",
+    "year": 2009,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2209note.txt"
+  },
+  {
+    "site_id": "az22",
+    "year": 2010,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2210note.txt"
+  },
+  {
+    "site_id": "az22",
+    "year": 2011,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2211note.txt"
+  },
+  {
+    "site_id": "az22",
+    "year": 2012,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2212note.txt"
+  },
+  {
+    "site_id": "az22",
+    "year": 2013,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2213note.txt"
+  },
+  {
+    "site_id": "az22",
+    "year": 2014,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2214note.txt"
+  },
+  {
+    "site_id": "az22",
+    "year": 2015,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2215note.txt"
+  },
+  {
+    "site_id": "az22",
+    "year": 2016,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2216note.txt"
+  },
+  {
+    "site_id": "az22",
+    "year": 2017,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2217note.txt"
+  },
+  {
+    "site_id": "az22",
+    "year": 2018,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2218note.txt"
+  },
+  {
+    "site_id": "az22",
+    "year": 2019,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2219note.txt"
+  },
+  {
+    "site_id": "az26",
+    "year": 2005,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2605note.txt"
+  },
+  {
+    "site_id": "az26",
+    "year": 2007,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2607note.txt"
+  },
+  {
+    "site_id": "az26",
+    "year": 2008,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2608note.txt"
+  },
+  {
+    "site_id": "az26",
+    "year": 2009,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2609note.txt"
+  },
+  {
+    "site_id": "az26",
+    "year": 2010,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2610note.txt"
+  },
+  {
+    "site_id": "az26",
+    "year": 2011,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2611note.txt"
+  },
+  {
+    "site_id": "az26",
+    "year": 2012,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2612note.txt"
+  },
+  {
+    "site_id": "az26",
+    "year": 2013,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2613note.txt"
+  },
+  {
+    "site_id": "az26",
+    "year": 2014,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2614note.txt"
+  },
+  {
+    "site_id": "az26",
+    "year": 2015,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2615note.txt"
+  },
+  {
+    "site_id": "az26",
+    "year": 2016,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2616note.txt"
+  },
+  {
+    "site_id": "az26",
+    "year": 2017,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2617note.txt"
+  },
+  {
+    "site_id": "az26",
+    "year": 2018,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2618note.txt"
+  },
+  {
+    "site_id": "az26",
+    "year": 2019,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/2619note.txt"
+  },
+  {
+    "site_id": "az19",
+    "year": 2005,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1905note.txt"
+  },
+  {
+    "site_id": "az19",
+    "year": 2007,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1907note.txt"
+  },
+  {
+    "site_id": "az19",
+    "year": 2008,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1908note.txt"
+  },
+  {
+    "site_id": "az19",
+    "year": 2009,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1909note.txt"
+  },
+  {
+    "site_id": "az19",
+    "year": 2010,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1910note.txt"
+  },
+  {
+    "site_id": "az19",
+    "year": 2011,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1911note.txt"
+  },
+  {
+    "site_id": "az19",
+    "year": 2012,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1912note.txt"
+  },
+  {
+    "site_id": "az19",
+    "year": 2013,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1913note.txt"
+  },
+  {
+    "site_id": "az19",
+    "year": 2014,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1914note.txt"
+  },
+  {
+    "site_id": "az19",
+    "year": 2015,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1915note.txt"
+  },
+  {
+    "site_id": "az19",
+    "year": 2016,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1916note.txt"
+  },
+  {
+    "site_id": "az19",
+    "year": 2017,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1917note.txt"
+  },
+  {
+    "site_id": "az19",
+    "year": 2018,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1918note.txt"
+  },
+  {
+    "site_id": "az19",
+    "year": 2019,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1919note.txt"
+  },
+  {
+    "site_id": "az15",
+    "year": 2005,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1505note.txt"
+  },
+  {
+    "site_id": "az15",
+    "year": 2007,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1507note.txt"
+  },
+  {
+    "site_id": "az15",
+    "year": 2008,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1508note.txt"
+  },
+  {
+    "site_id": "az15",
+    "year": 2010,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1510note.txt"
+  },
+  {
+    "site_id": "az15",
+    "year": 2011,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1511note.txt"
+  },
+  {
+    "site_id": "az15",
+    "year": 2012,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1512note.txt"
+  },
+  {
+    "site_id": "az15",
+    "year": 2013,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1513note.txt"
+  },
+  {
+    "site_id": "az15",
+    "year": 2014,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1514note.txt"
+  },
+  {
+    "site_id": "az15",
+    "year": 2015,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1515note.txt"
+  },
+  {
+    "site_id": "az15",
+    "year": 2016,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1516note.txt"
+  },
+  {
+    "site_id": "az15",
+    "year": 2017,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1517note.txt"
+  },
+  {
+    "site_id": "az15",
+    "year": 2018,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1518note.txt"
+  },
+  {
+    "site_id": "az15",
+    "year": 2019,
+    "kind": "notes_http",
+    "detail": "404 Client Error: Not Found for url: https://azmet.arizona.edu/azmet/data/1519note.txt"
+  }
+]

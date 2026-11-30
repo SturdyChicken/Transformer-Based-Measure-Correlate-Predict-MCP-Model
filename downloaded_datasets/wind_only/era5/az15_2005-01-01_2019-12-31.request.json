@@ -1,0 +1,21 @@
+{
+  "dataset": "reanalysis-era5-single-levels-timeseries",
+  "request": {
+    "variable": [
+      "10m_u_component_of_wind",
+      "10m_v_component_of_wind",
+      "100m_u_component_of_wind",
+      "100m_v_component_of_wind"
+    ],
+    "location": {
+      "latitude": 33.478443,
+      "longitude": -112.098046
+    },
+    "date": [
+      "2005-01-01/2020-01-01"
+    ],
+    "data_format": "netcdf"
+  },
+  "retrieved_utc": "2026-11-09T19:32:08.668402+00:00",
+  "sha256": "71aef496468a207df1b4646001e65c6caef6cb0e8d920a80c9f063936a518bcf"
+}
