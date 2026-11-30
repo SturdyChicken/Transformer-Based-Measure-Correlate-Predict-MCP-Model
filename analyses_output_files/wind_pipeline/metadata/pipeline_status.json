@@ -1,0 +1,7 @@
+{
+  "era5_complete": true,
+  "azmet_originals": 90,
+  "historical_heights_verified": false,
+  "measurement_height_assumed_m": 3.0,
+  "status": "Quality checks complete; review masks before use"
+}

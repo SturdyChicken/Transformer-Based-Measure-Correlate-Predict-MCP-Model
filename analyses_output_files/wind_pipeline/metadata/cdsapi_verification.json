@@ -1,0 +1,9 @@
+{
+  "package_version": "0.7.7",
+  "client_initialization": "passed",
+  "connection": "passed",
+  "sample_download": "blocked",
+  "http_status": 403,
+  "reason": "required licences not accepted",
+  "licence_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries?tab=download#manage-licences"
+}
