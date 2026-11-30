@@ -732,13 +732,19 @@ def _build_context_model_class():
 
     class WindContextModel(nn.Module):
         def __init__(self, n_features, n_targets, d_model, n_heads, d_ff,
-                     l_enc, l_dec, dropout, activation, layer_norm_eps):
+                     l_enc, l_dec, dropout, activation, layer_norm_eps,
+                     campaign_normalize_speed=False, campaign_speed_min_std=0.1):
             super().__init__()
             if n_heads < 1 or d_model % n_heads:
                 raise ValueError("D_MODEL must be divisible by N_HEADS.")
             if n_targets != 3 or activation != 'gelu' or min(l_enc, l_dec) < 1:
                 raise ValueError("Require three wind outputs, GELU, and positive layer counts.")
             self.head_width = d_model // n_heads
+            # Defaults preserve the behavior of checkpoints predating campaign adaptation.
+            if not np.isfinite(campaign_speed_min_std) or campaign_speed_min_std <= 0:
+                raise ValueError("Campaign speed scale floor must be finite and positive.")
+            self.campaign_normalize_speed = campaign_normalize_speed
+            self.campaign_speed_min_std = float(campaign_speed_min_std)
             # 1. Projection input widths: 2F+6 and 2F.
             self.context_projection = nn.Linear(2*n_features + 2*n_targets, d_model)
             self.query_projection = nn.Linear(2*n_features, d_model)
@@ -756,6 +762,24 @@ def _build_context_model_class():
             self.output_head = nn.Linear(d_model, n_targets)
 
         def encode_context(self, context_x, context_x_mask, context_y, context_y_mask):
+            """Encode labels using only observed campaign speeds for adaptation.
+
+            With adaptation enabled, return (encoding, mean, scale). Mean and
+            scale use global-standardized speed units, independently per batch
+            member. Keep them with the encoding so query chunks reuse the same
+            campaign statistics without mutable model state.
+            """
+            if self.campaign_normalize_speed:
+                mask = context_y_mask[..., :1]
+                count = mask.sum(dim=1, keepdim=True)
+                if (count == 0).any():
+                    raise ValueError("Campaign adaptation requires observed context speed.")
+                speed = torch.where(mask, context_y[..., :1], 0.)
+                mean = speed.sum(dim=1, keepdim=True) / count
+                centered = torch.where(mask, speed - mean, 0.)
+                variance = centered.square().sum(dim=1, keepdim=True) / count
+                scale = variance.clamp_min(self.campaign_speed_min_std ** 2).sqrt()
+                context_y = torch.cat((centered / scale, context_y[..., 1:]), dim=-1)
             # 1. Observed masks are part of the embedding input.
             h = self.context_projection(torch.cat((context_x, context_x_mask.to(context_x.dtype),
                                                   context_y, context_y_mask.to(context_y.dtype)), dim=-1))
@@ -764,17 +788,23 @@ def _build_context_model_class():
                 attended, _ = layer['attention'](h, h, h, need_weights=False)
                 z = layer['norm1'](h + layer['attention_dropout'](attended))
                 h = layer['norm2'](z + layer['ff_dropout'](layer['ff'](z)))
-            return h
+            return (h, mean, scale) if self.campaign_normalize_speed else h
 
         def predict_queries(self, encoded_context, query_x, query_x_mask):
+            if self.campaign_normalize_speed:
+                encoded_context, mean, scale = encoded_context
             h = self.query_projection(torch.cat((query_x, query_x_mask.to(query_x.dtype)), dim=-1))
             # 3. Cross-attention to the final context encoding, with no query self-attention.
             for layer in self.decoder:
                 attended, _ = layer['attention'](h, encoded_context, encoded_context, need_weights=False)
                 z = layer['norm1'](h + layer['attention_dropout'](attended))
                 h = layer['norm2'](z + layer['ff_dropout'](layer['ff'](z)))
-            # 4. Unconstrained [1,Q,len(target_names)] predictions.
-            return self.output_head(h)
+            # 4. Restore global-standardized speed before loss or reconstruction.
+            prediction = self.output_head(h)
+            if self.campaign_normalize_speed:
+                prediction = torch.cat((prediction[..., :1] * scale + mean,
+                                        prediction[..., 1:]), dim=-1)
+            return prediction
 
         def forward(self, context_x, context_x_mask, context_y, context_y_mask, query_x, query_x_mask):
             encoded = self.encode_context(context_x, context_x_mask, context_y, context_y_mask)
@@ -972,9 +1002,126 @@ def assemble_reconstruction_inputs(wind_path, era5_path, metadata_path, saved, n
     return arrays, details
 
 
+def speed_distribution_metrics(observed, predicted, calm_threshold=0.5):
+    """Paired physical-speed diagnostics; differences are predicted minus observed."""
+    observed, predicted = np.asarray(observed, dtype=float), np.asarray(predicted, dtype=float)
+    if observed.shape != predicted.shape:
+        raise ValueError("Distribution metrics require matching speed shapes.")
+    valid = np.isfinite(observed) & np.isfinite(predicted) & (observed >= 0) & (predicted >= 0)
+    observed, predicted = observed[valid], predicted[valid]
+    if not len(observed):
+        raise ValueError("Distribution metrics require valid paired speeds.")
+    result = dict(hours=int(len(observed)), bias_mps=float(np.mean(predicted-observed)),
+                  rmse_mps=float(np.sqrt(np.mean((predicted-observed)**2))))
+    for name, values in [('observed', observed), ('predicted', predicted)]:
+        result.update({f'{name}_mean_mps': float(values.mean()),
+                       f'{name}_std_mps': float(values.std()),
+                       f'{name}_calm_fraction': float(np.mean(values <= calm_threshold)),
+                       f'{name}_p95_mps': float(np.quantile(values, .95)),
+                       f'{name}_p99_mps': float(np.quantile(values, .99))})
+    result['std_ratio'] = (result['predicted_std_mps']/result['observed_std_mps']
+                           if result['observed_std_mps'] > 0 else None)
+    result['calm_fraction_error'] = result['predicted_calm_fraction']-result['observed_calm_fraction']
+    result['p95_error_mps'] = result['predicted_p95_mps']-result['observed_p95_mps']
+    result['p99_error_mps'] = result['predicted_p99_mps']-result['observed_p99_mps']
+    return result
+
+
+def fit_speed_calibration(observed, predicted, max_scale=3.0, min_hours=24):
+    """Fit a bounded mean/spread correction on campaign pairs only, in m/s."""
+    observed, predicted = np.asarray(observed, dtype=float), np.asarray(predicted, dtype=float)
+    if observed.shape != predicted.shape or not np.isfinite(max_scale) or max_scale < 1 or min_hours < 2:
+        raise ValueError("Require matching speed shapes, max_scale >= 1, and min_hours >= 2.")
+    valid = np.isfinite(observed) & np.isfinite(predicted) & (observed >= 0) & (predicted >= 0)
+    observed, predicted = observed[valid], predicted[valid]
+    if len(observed) < min_hours:
+        raise ValueError("Insufficient paired campaign hours for speed calibration.")
+    spread = predicted.std()
+    # A constant predictor cannot recover a distribution by an affine transform.
+    scale = float(np.clip(observed.std()/spread, 1/max_scale, max_scale)) if spread > 1e-8 else 1.
+    return dict(method='campaign_mean_spread', scale=scale,
+                offset_mps=float(observed.mean()-scale*predicted.mean()),
+                fit_hours=int(len(observed)), observed_mean_mps=float(observed.mean()),
+                predicted_mean_mps=float(predicted.mean()), observed_std_mps=float(observed.std()),
+                predicted_std_mps=float(spread), max_scale=float(max_scale),
+                constant_prediction=bool(spread <= 1e-8),
+                clipping='nonnegative after correction; clipping can change fitted moments')
+
+
+def apply_speed_calibration(speed, calibration):
+    """Apply a saved campaign correction without consulting target observations."""
+    return np.maximum(0., np.asarray(speed, dtype=float)*calibration['scale']+calibration['offset_mps'])
+
+
+def calibrate_campaign_speed(model, context_x, context_x_mask, context_y, context_y_mask,
+                             normalization, device, query_chunk_size=1024, n_blocks=4,
+                             max_scale=3.0, min_hours=24, calm_threshold=0.5):
+    """Cross-fit a speed correction using chronological campaign context rows only.
+
+    An independent check uses the first half as model context, the next quarter
+    to fit a correction, and the final quarter to score it. Final coefficients
+    use out-of-fold campaign predictions, each made without that block's labels.
+    No outside-campaign target measurements or query labels are accepted.
+    """
+    import torch
+
+    if not isinstance(query_chunk_size, int) or query_chunk_size < 1:
+        raise ValueError("Calibration query chunk size must be positive.")
+    if not isinstance(n_blocks, int) or n_blocks < 2 or min_hours < 2:
+        raise ValueError("Require at least two calibration blocks and two fit hours.")
+    n = len(context_x)
+    if n < max(4*min_hours, n_blocks*2):
+        raise ValueError("Insufficient campaign context for blocked calibration and independent checking.")
+    if len(context_y) != n or not np.asarray(context_y_mask)[:, 0].all():
+        raise ValueError("Calibration requires an observed speed at every context row.")
+    stats = restore_normalization(normalization)['wind_speed'].loc['speed_mps']
+    observed = np.maximum(0., context_y[:, 0].astype(float)*stats['std']+stats['mean'])
+
+    def predict(context_ids, query_ids):
+        def tensor(array):
+            return torch.as_tensor(array, device=device).unsqueeze(0)
+        was_training = model.training
+        model.eval()
+        outputs = []
+        try:
+            with torch.no_grad():
+                encoded = model.encode_context(tensor(context_x[context_ids]), tensor(context_x_mask[context_ids]),
+                                               tensor(context_y[context_ids]), tensor(context_y_mask[context_ids]))
+                for first in range(0, len(query_ids), query_chunk_size):
+                    chunk = query_ids[first:first+query_chunk_size]
+                    prediction = model.predict_queries(encoded, tensor(context_x[chunk]), tensor(context_x_mask[chunk]))
+                    outputs.append(prediction[0, :, 0].cpu().numpy())
+        finally:
+            model.train(was_training)
+        speed = np.concatenate(outputs).astype(float)*stats['std']+stats['mean']
+        if not np.isfinite(speed).all():
+            raise FloatingPointError("Nonfinite campaign calibration predictions.")
+        return np.maximum(0., speed)
+
+    ids = np.arange(n)
+    first, second = n//2, 3*n//4
+    check_prediction = predict(ids[:first], ids[first:])
+    split = second-first
+    check_fit = fit_speed_calibration(observed[first:second], check_prediction[:split], max_scale, min_hours)
+    check = dict(context_hours=first, calibration_fit_hours=split, check_hours=n-second,
+                 split='chronological first half context, next quarter fit, last quarter check',
+                 raw=speed_distribution_metrics(observed[second:], check_prediction[split:], calm_threshold),
+                 calibrated=speed_distribution_metrics(observed[second:],
+                     apply_speed_calibration(check_prediction[split:], check_fit), calm_threshold))
+    out_of_fold = np.empty(n, dtype=float)
+    for block in np.array_split(ids, n_blocks):
+        out_of_fold[block] = predict(np.setdiff1d(ids, block), block)
+    calibration = fit_speed_calibration(observed, out_of_fold, max_scale, min_hours)
+    calibration.update(fit_source='out-of-fold predictions on campaign context only',
+                       blocks=n_blocks, holdout_check=check,
+                       limitation='Campaign-only affine calibration does not guarantee seasonal transfer or better hourly RMSE.')
+    return calibration
+
+
 def reconstruct_wind(model, context_x, context_x_mask, context_y, context_y_mask,
                      query_x, query_x_mask, query_times_utc, normalization, device,
-                     query_chunk_size, reconstruction_metadata, calm_speed_mps, direction_vector_eps):
+                     query_chunk_size, reconstruction_metadata, calm_speed_mps, direction_vector_eps,
+                     speed_calibration=None):
     """Unbatched arrays [C,F]/[C,3]/[Q,F]. No query labels are required."""
     import torch
     if not isinstance(query_chunk_size, int) or query_chunk_size < 1:
@@ -1009,6 +1156,9 @@ def reconstruct_wind(model, context_x, context_x_mask, context_y, context_y_mask
         raise FloatingPointError("Nonfinite reconstruction predictions.")
     stats = restore_normalization(normalization)['wind_speed'].loc['speed_mps']
     speed = np.maximum(0., prediction[:, 0].astype(np.float64)*stats['std']+stats['mean'])
+    raw_speed = speed.copy()
+    if speed_calibration is not None:
+        speed = apply_speed_calibration(speed, speed_calibration)
     direction = np.degrees(np.arctan2(prediction[:, 1].astype(np.float64), prediction[:, 2].astype(np.float64))) % 360
     direction[(speed <= calm_speed_mps) | (np.hypot(prediction[:, 1], prediction[:, 2]) <= direction_vector_eps)] = np.nan
     # Conservative per-query completeness; never consult target observations.
@@ -1016,6 +1166,9 @@ def reconstruct_wind(model, context_x, context_x_mask, context_y, context_y_mask
     result = pd.DataFrame(dict(time_utc=times, predicted_speed_mps=speed,
                                predicted_direction_deg=direction, predictors_complete=predictors_complete))
     metadata = dict(reconstruction_metadata)
+    if speed_calibration is not None:
+        result['raw_predicted_speed_mps'] = raw_speed
+        metadata['speed_calibration'] = dict(speed_calibration)
     metadata.update(reconstruction_start_utc=times.min().isoformat(), reconstruction_end_utc=times.max().isoformat())
     return result, metadata
 

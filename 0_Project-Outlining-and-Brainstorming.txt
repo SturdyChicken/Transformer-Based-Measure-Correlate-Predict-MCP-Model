@@ -36,6 +36,8 @@ PART 2: NEURAL NETWORK TRAINING
             - notebook 2 rotates targets and multiple references among az06/az05/az22/az26
             - az19 validation and az15 testing are held out; episodes sampled in memory after one-time setup
 
+PART 3: WIND RESOURCE ANALYSES
+
 SPECIFIC DATASETS:
     - AZMet 2005–2019:
         - Maricopa        (az06), https://azmet.arizona.edu/azmet/06.htm
