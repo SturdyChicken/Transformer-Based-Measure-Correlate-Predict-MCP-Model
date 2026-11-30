@@ -1,0 +1,13 @@
+turbine,scope,requested_hours,wind_matched_hours,missing_wind_hours,curve_related_excluded_hours,retained_hours,retained_wind_fraction,retained_requested_fraction
+V27,out_of_campaign_energy_accuracy,129312,129104,208,0,129104,1.0,0.9983914872556298
+V29,out_of_campaign_energy_accuracy,129312,129104,208,0,129104,1.0,0.9983914872556298
+V47,out_of_campaign_energy_accuracy,129312,129104,208,0,129104,1.0,0.9983914872556298
+V82,out_of_campaign_energy_accuracy,129312,129104,208,0,129104,1.0,0.9983914872556298
+V27,production_common_all_turbines,131472,131264,208,0,131264,1.0,0.9984179140805647
+V27,NN_own_available_production,131472,131472,0,0,131472,1.0,1.0
+V29,production_common_all_turbines,131472,131264,208,0,131264,1.0,0.9984179140805647
+V29,NN_own_available_production,131472,131472,0,0,131472,1.0,1.0
+V47,production_common_all_turbines,131472,131264,208,0,131264,1.0,0.9984179140805647
+V47,NN_own_available_production,131472,131472,0,0,131472,1.0,1.0
+V82,production_common_all_turbines,131472,131264,208,0,131264,1.0,0.9984179140805647
+V82,NN_own_available_production,131472,131472,0,0,131472,1.0,1.0

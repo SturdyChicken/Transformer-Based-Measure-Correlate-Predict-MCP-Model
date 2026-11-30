@@ -1,0 +1,2 @@
+method,scope,calm_threshold_mps,circular_mae_deg,circular_rmse_deg,circular_bias_deg,evaluated_hours,requested_out_of_campaign_hours,coverage_fraction
+NN,out_of_campaign_paired_non_calm,0.5,49.44257156353031,67.09350405038236,5.303635848479161,60659,129312,0.46909026231130907

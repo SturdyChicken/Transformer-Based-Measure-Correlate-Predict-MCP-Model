@@ -1,0 +1,2 @@
+method,scope,bias_mps,mae_mps,rmse_mps,pearson_r,evaluated_hours,requested_evaluation_hours,valid_target_hours,coverage_fraction,valid_target_coverage_fraction
+NN,nn_all_valid_target_hours,-0.24102932313836592,0.5885860961371682,0.8247510612706787,0.6336555146074955,129168,129312,129168,0.9988864142538976,1.0

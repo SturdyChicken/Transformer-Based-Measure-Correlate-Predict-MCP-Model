@@ -1,0 +1,365 @@
+{
+  "parameters": {
+    "WIND_PATH": "analyses_output_files/wind_pipeline/observations/wind.parquet",
+    "ERA5_PATH": "analyses_output_files/wind_pipeline/observations/era5.parquet",
+    "METADATA_PATH": "analyses_output_files/wind_pipeline/metadata/metadata.parquet",
+    "CHECKPOINT_PATH": "analyses_output_files/model/best_context_model.pt",
+    "TARGET_SITE": "az15",
+    "REFERENCE_SITES": [
+      "az06",
+      "az05"
+    ],
+    "CAMPAIGN_START_LOCAL": "2013-01-01",
+    "CAMPAIGN_MONTHS": 3,
+    "START_LOCAL": "2005-01-01",
+    "END_LOCAL": "2019-12-31",
+    "DEVICE": "auto",
+    "CONTEXT_MODE": "full",
+    "QUERY_CHUNK_SIZE": 1024,
+    "CALIBRATE_SPEED": false,
+    "CALIBRATION_BLOCKS": 4,
+    "CALIBRATION_MAX_SCALE": 3.0,
+    "CALIBRATION_MIN_HOURS": 24,
+    "RANDOM_SEED": 42,
+    "SHEAR_ALPHA": 0.14285714285714285,
+    "TURBINE_HUB_HEIGHTS_M": {
+      "V27": 31.5,
+      "V29": 31.0,
+      "V47": 50.0,
+      "V82": 70.0
+    },
+    "DETAILED_TURBINE": "V82",
+    "PPA_USD_PER_MWH": 50.0,
+    "LOSS_FRACTION": 0.0,
+    "EXCLUDE_CAMPAIGN_FROM_WIND_METRICS": true,
+    "PLOT_START_LOCAL": "2014-01-01",
+    "PLOT_END_LOCAL": "2014-01-14",
+    "CALM_EVAL_THRESHOLD_MPS": 0.5,
+    "ROSE_SECTORS": 16,
+    "ROSE_SPEED_BINS_MPS": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      15,
+      25
+    ],
+    "MAX_SCATTER_POINTS": 5000,
+    "CURVE_FOLDER": "downloaded_datasets/turbine_curves",
+    "OUTPUT_FOLDER": "analyses_output_files/evaluation"
+  },
+  "reconstruction_metadata": {
+    "target_site_id": "az15",
+    "reference_site_ids": [
+      "az06",
+      "az05"
+    ],
+    "measurement_height_m": 3.0,
+    "campaign_start_utc": "2013-01-01T07:00:00+00:00",
+    "campaign_end_utc": "2013-04-01T07:00:00+00:00",
+    "reconstruction_start_utc": "2005-01-01T08:00:00+00:00",
+    "reconstruction_end_utc": "2020-01-01T07:00:00+00:00",
+    "model_identity": "WindContextModel:step=1000:validation_loss=0.55234568",
+    "context_mode": "full",
+    "usable_context_hours": 2160,
+    "context_hours_used": 2160
+  },
+  "training_objective": {
+    "name": "speed_distribution_and_aggregate_energy_v1",
+    "selection": "distribution_weight * normalized_W1 + energy_weight * mean_absolute_relative_CF_error",
+    "distribution_weight": 1.0,
+    "energy_weight": 2.0,
+    "speed_weight": 0.1,
+    "direction_weight": 0.05,
+    "energy_cf_floor": 0.005,
+    "seasonal_weight": 0.5,
+    "min_season_hours": 32,
+    "measurement_height_m": 3.0,
+    "shear_alpha": 0.14285714285714285,
+    "query_sampling": "uniform, without replacement, outside campaign",
+    "curves": [
+      {
+        "name": "V27",
+        "hub_height_m": 31.5,
+        "cut_in_mps": 3.5,
+        "cut_out_mps": 25.0,
+        "speed_mps": [
+          3.5,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0,
+          10.0,
+          11.0,
+          12.0,
+          13.0,
+          14.0,
+          15.0,
+          25.0
+        ],
+        "capacity_factor": [
+          0.006666666828095913,
+          0.019999999552965164,
+          0.07377777993679047,
+          0.14133332669734955,
+          0.23333333432674408,
+          0.36622223258018494,
+          0.5088889002799988,
+          0.6591110825538635,
+          0.804444432258606,
+          0.9111111164093018,
+          0.9671111106872559,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "V29",
+        "hub_height_m": 31.0,
+        "cut_in_mps": 3.5,
+        "cut_out_mps": 25.0,
+        "speed_mps": [
+          3.5,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0,
+          10.0,
+          11.0,
+          12.0,
+          13.0,
+          14.0,
+          15.0,
+          16.0,
+          17.0,
+          18.0,
+          19.0,
+          20.0,
+          25.0
+        ],
+        "capacity_factor": [
+          0.009333333000540733,
+          0.03155555576086044,
+          0.09111110866069794,
+          0.1702222228050232,
+          0.2751111090183258,
+          0.40977779030799866,
+          0.5688889026641846,
+          0.7333333492279053,
+          0.8711110949516296,
+          0.9599999785423279,
+          0.9911110997200012,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "V47",
+        "hub_height_m": 50.0,
+        "cut_in_mps": 4.0,
+        "cut_out_mps": 25.0,
+        "speed_mps": [
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0,
+          10.0,
+          11.0,
+          12.0,
+          13.0,
+          14.0,
+          15.0,
+          16.0,
+          17.0,
+          18.0,
+          19.0,
+          25.0
+        ],
+        "capacity_factor": [
+          0.004393939394503832,
+          0.0663636326789856,
+          0.1465151458978653,
+          0.25151515007019043,
+          0.38181817531585693,
+          0.5303030014038086,
+          0.6818181872367859,
+          0.8151515126228333,
+          0.9090909361839294,
+          0.9621211886405945,
+          0.9863636493682861,
+          0.9954545497894287,
+          0.9984848499298096,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "V82",
+        "hub_height_m": 70.0,
+        "cut_in_mps": 3.5,
+        "cut_out_mps": 20.0,
+        "speed_mps": [
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0,
+          10.0,
+          11.0,
+          12.0,
+          13.0,
+          14.0,
+          15.0,
+          16.0,
+          17.0,
+          18.0,
+          19.0,
+          20.0
+        ],
+        "capacity_factor": [
+          0.0,
+          0.016969697549939156,
+          0.08727272599935532,
+          0.18727272748947144,
+          0.3096969723701477,
+          0.4593939483165741,
+          0.6163636445999146,
+          0.7787878513336182,
+          0.9115151762962341,
+          0.9921212196350098,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "saved_site_roles": {
+    "development_sites": [
+      "az06",
+      "az05",
+      "az22",
+      "az26"
+    ],
+    "validation_sites": [
+      "az19"
+    ],
+    "test_sites": [
+      "az15"
+    ]
+  },
+  "target_saved_role": "test_sites",
+  "model_identity": "WindContextModel:step=1000:validation_loss=0.55234568",
+  "mcp_fit_hours": 2160,
+  "mcp_coefficients": [
+    0.02200094059751698,
+    0.3148596029617474,
+    0.17747328045212613
+  ],
+  "reference_slot_order": [
+    "az06",
+    "az05"
+  ],
+  "measurement_height_m": 3.0,
+  "reference_density_kg_m3": 1.225,
+  "turbine_archive_commit": "e9e4ccc6a87f50c0c65d236154a2897e752c47c9",
+  "curve_sources": {
+    "V27": {
+      "variant": "V27-225 kW, 50 Hz (1994 specification)",
+      "rated_power_mw": 0.225,
+      "rotor_diameter_m": 27,
+      "cut_in_mps": 3.5,
+      "cut_out_mps": 25,
+      "source_url": "https://media.mwps.world/static/2021/12/vestas-v27-wind-turbine-general-specifications.pdf",
+      "source_location": "Printed page 6, section 2.6; item 941129, 13 Jan 1994",
+      "curve_type": "Manufacturer specification table",
+      "original_archive_speed_range_mps": [
+        3.02,
+        18.19
+      ],
+      "file": "V27_manufacturer_1.225.csv",
+      "reference_density_kg_m3": 1.225,
+      "source_pdf_sha256": "7b52c622f27fa6a51cf328d3a3002b6416f314a95e76049deb42a48aa5ea3d57",
+      "transcription": "Numerical table checked against source page image; documented constant-speed ranges represented by their endpoints, not extrapolated"
+    },
+    "V29": {
+      "variant": "V29-225 kW (1996 calculated specification)",
+      "rated_power_mw": 0.225,
+      "rotor_diameter_m": 29,
+      "cut_in_mps": 3.5,
+      "cut_out_mps": 25,
+      "source_url": "https://media.mwps.world/static/2019/01/Vestas-V29-Technical-Specifications.pdf",
+      "source_location": "Printed page 7, section 4.1, 1.225 column; item 941521.R3, 28 Nov 1996; operating table begins at 3.5 m/s",
+      "curve_type": "Manufacturer calculated table",
+      "original_archive_speed_range_mps": [
+        3.61,
+        19.92
+      ],
+      "file": "V29_manufacturer_1.225.csv",
+      "reference_density_kg_m3": 1.225,
+      "source_pdf_sha256": "c8486748b48b102b45cb768d4fe6128faf436607dbd656b4cbca764cc325be12",
+      "transcription": "Numerical table checked against source page image; documented constant-speed ranges represented by their endpoints, not extrapolated"
+    },
+    "V47": {
+      "variant": "V47-660 kW single generator (calculated)",
+      "rated_power_mw": 0.66,
+      "rotor_diameter_m": 47,
+      "cut_in_mps": 4,
+      "cut_out_mps": 25,
+      "source_url": "https://www.ledsjovind.se/ventosum/Vestas_V47.pdf",
+      "source_location": "PDF page 12 / printed page 6 of 27, section 4.1, 1.225 column; item 943111.R4, 02 May 2000",
+      "curve_type": "Manufacturer calculated table",
+      "original_archive_speed_range_mps": [
+        4.17,
+        17.91
+      ],
+      "file": "V47_manufacturer_1.225.csv",
+      "reference_density_kg_m3": 1.225,
+      "source_pdf_sha256": "0aaf05e8c558f936f671759744ca56ae6ca2f9c6e8f9186783ca18ab76f1cad1",
+      "transcription": "Numerical table checked against source page image; documented constant-speed ranges represented by their endpoints, not extrapolated"
+    },
+    "V82": {
+      "file": "VestasV82_1.65MW_82.csv",
+      "variant": "V82-1.65 MW MK II",
+      "rated_power_mw": 1.65,
+      "rotor_diameter_m": 82,
+      "cut_in_mps": 3.5,
+      "cut_out_mps": 20,
+      "reference_density_kg_m3": 1.225,
+      "source_url": "https://github.com/NatLabRockies/turbine-models/blob/e9e4ccc6a87f50c0c65d236154a2897e752c47c9/turbine_models/data/Onshore/VestasV82_1.65MW_82.csv",
+      "source_location": "Archived manufacturer calculated curve, unchanged",
+      "curve_type": "Manufacturer calculated curve via turbine archive",
+      "original_archive_speed_range_mps": [
+        3,
+        20
+      ]
+    }
+  },
+  "energy_accuracy_scope": "Always out of campaign, per-turbine identical hours across methods",
+  "cross_turbine_scope": "Full period including campaign; identical hours across all turbines and methods",
+  "curve_tail_policy": "Unsupported operating-range power remains NaN; exclusions may bias weather samples; zero outside operating limits"
+}

@@ -1,0 +1,3 @@
+method,calm_threshold_mps,requested_evaluation_hours,valid_non_calm_direction_hours,calm_hours,missing_or_undefined_direction_hours,valid_non_calm_fraction,calm_fraction,missing_or_undefined_fraction
+Measured benchmark,0.5,129312,75458,53640,214,0.5835343974263796,0.4148106904231626,0.0016549121504578074
+NN,0.5,129312,80373,48939,0,0.6215432442464737,0.37845675575352633,0.0
