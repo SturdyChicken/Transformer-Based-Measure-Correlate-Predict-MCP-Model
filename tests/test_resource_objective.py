@@ -37,7 +37,7 @@ class ResourceObjectiveTests(unittest.TestCase):
         predicted, observed = [[3., 4., 1., 2.]], [[1., 2., 3., 4.]]
         annual = self.loss(predicted, observed)
         seasonal = self.loss(predicted, observed, season_ids=torch.tensor([[0, 0, 1, 1]]))
-        self.assertEqual(annual['resource_score'].item(), 0.)
+        self.assertAlmostEqual(annual['resource_score'].item(), 0., delta=1e-6)
         self.assertGreater(seasonal['resource_score'].item(), 0.)
 
     def test_energy_alone_has_gradients_and_ignores_masked_labels(self):

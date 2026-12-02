@@ -1,9 +1,12 @@
 """Offline regression checks: python -m unittest discover -s tests -v."""
+import hashlib
 import io
+import json
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -23,6 +26,37 @@ class WindPipelineTests(unittest.TestCase):
         self.assertEqual(links.iloc[0].url, 'https://example.org/station/odd-name.csv?x=1')
         repeated = w.discover_hourly_links(html.replace('</table>', html + '</table>'), 'https://example.org/station/archive.htm')
         self.assertEqual(len(repeated), 1)
+
+    def test_azmet_cache_adds_new_station_and_rebases_legacy_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+
+            def station(site):
+                original = root / 'azmet' / site / '2005.txt'
+                original.parent.mkdir(parents=True)
+                content = row().encode('ascii')
+                original.write_bytes(content)
+                url = f'https://example.org/{site}/2005.txt'
+                original.with_suffix('.txt.provenance.json').write_text(json.dumps(
+                    dict(url=url, sha256=hashlib.sha256(content).hexdigest())), encoding='utf-8')
+                return dict(site_id=site, year=2005, url=url, notes_url=None, path=str(original))
+
+            legacy = dict(station('az06'), path='old-root/azmet/az06/2005.txt')
+            added = station('az07')
+            pd.DataFrame([legacy]).to_csv(root / 'azmet_manifest.csv', index=False)
+            (root / 'station_notes.json').write_text('[]', encoding='utf-8')
+            w.save_json(root / 'source_issues.json', [{'site_id': 'az06', 'kind': 'metadata_http'}])
+            issues = pd.DataFrame([{'site_id': 'az07', 'year': 2005, 'kind': 'notes_http'}])
+            with patch.object(w, 'acquire_azmet', return_value=(pd.DataFrame([added]), pd.DataFrame(), issues)) as fetch:
+                manifest, _, _ = w.cached_azmet(root, sites=('az06', 'az07'))
+                fetch.assert_called_once_with(root, ['az07'], write_index=False)
+            self.assertEqual(manifest.site_id.tolist(), ['az06', 'az07'])
+            self.assertEqual(manifest.path.tolist(), [
+                str(root / 'azmet/az06/2005.txt'), added['path']])
+            cached, _, cached_issues = w.cached_azmet(root, download=False, sites=('az06',))
+            self.assertEqual(cached.site_id.tolist(), ['az06'])
+            self.assertEqual(cached_issues.kind.tolist(), ['metadata_http'])
+            self.assertEqual(pd.read_csv(root / 'azmet_manifest.csv').site_id.tolist(), ['az06', 'az07'])
 
     def test_hour24_leap_year_missing_and_calm(self):
         records = [row(2008, 366, 24), row(2005, 366, 1), row(hour=0),

@@ -1,52 +1,31 @@
-Can a model trained across multiple sites reconstruct a new site’s long-term wind resource from a
-short measurement campaign, and does that improve turbine energy estimates over conventional MCP?
+Can a neural network trained across several sites use a short campaign at a new
+site to reconstruct its long-term wind resource and improve turbine energy
+estimates over linear measure–correlate–predict (MCP)?
 
-PART 1: WIND ANALYSES SUITE
-    - this is will take the output from the finished neural network and make it legible/actionable
-    - Input: hourly speed and direction over reconstructed time frame + metadata
-        - metadata: site ID, measurement height, ML model used, start and end times (UTC)
-        - should accept either measured or reconstricted datasets for validation purposes
-    - Useful analyses:
-        - first just graph the inputs for some nice visual reference (don't use for any calcs)
-        - create historgram of wind speeds grouped by buckets
-        - apply different power curves across distribution
-        - calculate expected value of power at each
-            - make a PPA adjustable by the user
-        - make graphs comparing the EV in $ of different turbine models over time
-        - use this information to suggest a turbine
-        - make sure to siplay all of this clearly with graphs and tables and such
+1. Import and clean wind data
+   Prepare hourly AZMet observations and ERA5 wind components for eight Arizona
+   stations from 2005 through 2019. Align hour-ending records in UTC, mask
+   invalid measurements, and save the cleaned data, station metadata, and
+   coverage tables. Use 3 m as the assumed historical measurement height.
 
-PART 2: NEURAL NETWORK TRAINING
-    - ignore tempurature, pressure, humidity, they are not part of the scope
-    - the final, end goal of this algorithm looks like this:
-        - input from a "target" wind site (ex: 3 months of data)
-        - input from a "reference" wind site (10+ years of data)
-        - input from the "global" reference (Coppernicus, match reference site data)
-        - output 10+ years of data for "target" wind site
-    - This is the data available:
-        - "Target" and "Reference" hourly wind speed and direction (AZMet, 2005-2019)
-            - scalar/vector speed in m/s, direction in degrees, timestamps in UTC
-            - invalid values masked; gaps and coverage reports saved separately
-        - ERA5 @ "Target" and @ "Reference"
-            - hourly u/v wind components at 10m and 100m, matched by UTC timestamp
-        - Site metadata for "Target" and "Reference"
-            - coordinates, elevation, ERA5 grid coordinates
-            - assume all historical measured wind is at 3m; constant height is not a training input
-        - All sites cleaned and saved together as Parquet, without training/reference roles
-            - notebook 2 rotates targets and multiple references among az06/az05/az22/az26
-            - az19 validation and az15 testing are held out; episodes sampled in memory after one-time setup
+2. Train and select the attention model
+   Fit on az05, az06, az07, az22, and az26 through 2015. Use fixed validation
+   episodes at az19 and az32 to select the checkpoint. Each episode pairs a
+   target campaign with two reference stations and asks the model to predict
+   target wind outside the campaign. The objective combines wind-speed
+   distribution, turbine capacity factor, hourly speed, and direction errors.
+   The Taguchi L27 screening varied campaign length, context and query caps,
+   energy weight, and seasonal weight. L27-1 and L27-23 were evaluated after
+   longer training runs.
 
-PART 3: WIND RESOURCE ANALYSES
+3. Reconstruct and evaluate the wind resource
+   Reconstruct az15 using reference records from az06 and az26. The reported
+   L27-1 evaluation uses a three-month campaign beginning January 1, 2013,
+   samples 256 context hours, and calibrates speed using campaign data. Fit the
+   linear baseline on concurrent campaign speeds. Score the reconstructions
+   against withheld wind measurements. Use the same hub-height adjustment and
+   four Vestas power curves to estimate capacity factor, energy, and gross
+   revenue for both methods and the measured-wind benchmark.
 
-SPECIFIC DATASETS:
-    - AZMet 2005–2019:
-        - Maricopa        (az06), https://azmet.arizona.edu/azmet/06.htm
-        - Coolidge        (az05), https://azmet.arizona.edu/azmet/05.htm
-        - Queen Creek     (az22), https://azmet.arizona.edu/azmet/22.htm
-        - Buckeye         (az26), https://azmet.arizona.edu/azmet/26.htm
-        - Paloma          (az19), https://azmet.arizona.edu/azmet/19.htm
-        - Phoenix Encanto (az15), https://azmet.arizona.edu/azmet/15.htm
-    - ERA5 Hourly Time-Series Data: 
-        - https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries?tab=overview
-
-
+Run the notebooks in numerical order. See README.md for environment setup and
+the settings needed to reproduce the report evaluation.
