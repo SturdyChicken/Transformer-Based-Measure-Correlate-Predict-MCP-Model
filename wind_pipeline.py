@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-SITES = ('az06', 'az05', 'az22', 'az26', 'az19', 'az15')
+SITES = ('az06', 'az05', 'az22', 'az26', 'az19', 'az15', 'az07', 'az32')
 START, END = '2005-01-01', '2019-12-31'
 TZ = 'America/Phoenix'
 ARCHIVES = {s: f'https://azmet.arizona.edu/azmet/{s[2:]}.htm' for s in SITES}
@@ -116,7 +116,7 @@ def discover_hourly_links(html, archive_url, years=range(2005, 2020)):
     return result.sort_values('year').reset_index(drop=True)
 
 
-def acquire_azmet(root, sites=SITES, years=range(2005, 2020)):
+def acquire_azmet(root, sites=SITES, years=range(2005, 2020), *, write_index=True):
     """Download originals plus archive/metadata/notes evidence; log missing links and 404s."""
     root = Path(root)
     downloads, notes, issues = [], [], []
@@ -149,11 +149,18 @@ def acquire_azmet(root, sites=SITES, years=range(2005, 2020)):
                                       'mentions_change': bool(re.search(r'sensor|anemometer|relocat|replace|instrument', text, re.I))})
                     except requests.HTTPError as exc:
                         issues.append({'site_id': site, 'year': row['year'], 'kind': 'notes_http', 'detail': str(exc)})
-    manifest = pd.DataFrame(downloads)
+    manifest = pd.DataFrame(downloads, columns=['site_id', 'year', 'url', 'notes_url', 'path'])
+    notes, issues = pd.DataFrame(notes), pd.DataFrame(issues)
+    if write_index:
+        _save_azmet_index(root, manifest, notes, issues)
+    return manifest, notes, issues
+
+
+def _save_azmet_index(root, manifest, notes, issues):
+    for name, table in [('source_issues', issues), ('station_notes', notes)]:
+        records = table.astype(object).where(table.notna(), None).to_dict('records')
+        save_json(root / f'{name}.json', records)
     manifest.to_csv(root / 'azmet_manifest.csv', index=False)
-    save_json(root / 'source_issues.json', issues)
-    save_json(root / 'station_notes.json', notes)
-    return manifest, pd.DataFrame(notes), pd.DataFrame(issues)
 
 
 def html_text(html):
@@ -350,7 +357,6 @@ def acquire_era5(metadata, root, start=START, end=END, client=None):
     import cdsapi
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
-    client = client or cdsapi.Client()
     paths = {}
     for row in metadata.itertuples():
         if not np.isfinite([row.latitude_deg, row.longitude_deg]).all():
@@ -364,6 +370,8 @@ def acquire_era5(metadata, root, start=START, end=END, client=None):
             if info['request'] != request or info['sha256'] != hashlib.sha256(path.read_bytes()).hexdigest():
                 raise ValueError(f'ERA5 cache mismatch: {path}')
         else:
+            if client is None:
+                client = cdsapi.Client()
             temp = path.with_suffix('.partial')
             client.retrieve('reanalysis-era5-single-levels-timeseries', request).download(str(temp))
             temp.rename(path)
@@ -452,22 +460,41 @@ def apply_scaler(inputs, stats):
     return (features - stats['mean']) / stats['std'], observed
 
 
-def cached_azmet(root, download=True):
-    """Load and verify cached originals, or acquire an initial archive."""
+def cached_azmet(root, download=True, *, sites=SITES):
+    """Verify cached originals and acquire any newly requested stations."""
     root = Path(root)
+    sites = tuple(sites)
     manifest_path = root / 'azmet_manifest.csv'
     if not manifest_path.exists():
         if not download:
             raise FileNotFoundError('AZMet cache absent; enable download.')
-        return acquire_azmet(root)
+        return acquire_azmet(root, sites)
     manifest = pd.read_csv(manifest_path)
-    for record in manifest.itertuples():
-        if not Path(record.path).exists():
-            raise FileNotFoundError(f'Missing original: {record.path}')
-        download_original(record.url, record.path)
+    for index, record in manifest.loc[manifest.site_id.isin(sites)].iterrows():
+        path = root / 'azmet' / record.site_id / Path(urlparse(record.url).path).name
+        if not path.exists():
+            path = Path(record.path)
+        if not path.exists():
+            raise FileNotFoundError(f'Missing original: {path}')
+        download_original(record.url, path)
+        manifest.at[index, 'path'] = str(path)
     notes = pd.DataFrame(json.loads((root / 'station_notes.json').read_text(encoding='utf-8')))
     issues = pd.DataFrame(json.loads((root / 'source_issues.json').read_text(encoding='utf-8')))
-    return manifest, notes, issues
+    cached_sites = set(manifest.site_id)
+    missing = [site for site in sites if site not in cached_sites]
+    if missing:
+        if not download:
+            raise FileNotFoundError(f'AZMet cache missing stations {missing}; enable download.')
+        new_manifest, new_notes, new_issues = acquire_azmet(root, missing, write_index=False)
+        manifest = pd.concat([manifest, new_manifest], ignore_index=True)
+        notes = pd.concat([notes, new_notes], ignore_index=True)
+        issues = pd.concat([issues, new_issues], ignore_index=True)
+        _save_azmet_index(root, manifest, notes, issues)
+
+    def selected(table):
+        return table if table.empty else table.loc[table.site_id.isin(sites)].reset_index(drop=True)
+
+    return selected(manifest), selected(notes), selected(issues)
 
 
 def quality_summary(audit):
